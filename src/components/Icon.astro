@@ -1,0 +1,10 @@
+---
+const icons = {
+  mail: "\uf0e0", scholar: "\uf19d", github: "\uf09b", search: "\uf002",
+  location: "\uf3c5", download: "\uf019", moon: "\uf186", sun: "\uf185",
+  chevron: "\uf078", paper: "\uf15c", pdf: "\uf1c1", code: "\uf121",
+};
+interface Props { name: keyof typeof icons }
+const { name } = Astro.props;
+---
+<span class:list={["icon", { brand: name === "github" }]} aria-hidden="true">{icons[name]}</span>

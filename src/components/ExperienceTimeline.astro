@@ -1,0 +1,65 @@
+---
+interface Props { zh: boolean }
+const { zh } = Astro.props;
+const t = (cn: string, en: string) => zh ? cn : en;
+const groups = [
+  {
+    title: t("工作经历", "Academic appointments"),
+    entries: [
+      { date: t("现任", "Present"), role: t("副教授", "Associate Professor"), place: t("泰山学院 · 数学与统计学院", "School of Mathematics and Statistics, Taishan University") },
+      { date: t("兼职", "Adjunct"), role: t("硕士生导师", "Master’s supervisor"), place: t("桂林理工大学、曲阜师范大学", "Guilin University of Technology and Qufu Normal University") },
+    ],
+  },
+  {
+    title: t("教育背景", "Education"),
+    entries: [
+      { date: "2019", role: t("博士 · 控制科学与工程", "Ph.D. in Control Science and Engineering"), place: t("山东大学", "Shandong University") },
+      { date: "2013", role: t("硕士 · 控制工程", "M.E. in Control Engineering"), place: t("东北大学", "Northeastern University, Shenyang") },
+    ],
+  },
+];
+---
+<section class="folio-section" id="experience" aria-labelledby="experience-title">
+  <div class="folio-width">
+    <div class="folio-heading"><h2 id="experience-title">{t("履历", "Experience")}</h2></div>
+    <div class="timelines">
+      {groups.map(({ title, entries }) => (
+        <div class="timeline">
+          <h3>{title}</h3>
+          <ol>{entries.map(({ date, role, place }) => (
+            <li>
+              <span class="dates">{date}</span>
+              <div class="position">
+                <strong>{role}</strong><p>{place}</p>
+              </div>
+            </li>
+          ))}</ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .timelines { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; }
+  .timeline { padding: clamp(1.15rem, 2.2vw, 1.8rem); border-radius: .75rem; background: color-mix(in srgb, var(--line) 29%, var(--paper)); }
+  .timeline h3 { margin: 0 0 1.15rem; font-size: 1.1rem; }
+  .timeline ol { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .dates { padding-top: .2rem; color: var(--muted); font: .77rem/1.5 var(--mono); white-space: nowrap; }
+  .position { position: relative; padding: 0 0 1.4rem 1.2rem; border-inline-start: 1px solid var(--line); }
+  .timeline li:last-child .position { padding-bottom: .1rem; }
+  .position::before { content: ""; position: absolute; left: -.28rem; top: .48rem; width: .5rem; height: .5rem; border: 1.5px solid var(--quiet); border-radius: 50%; background: var(--field); }
+  .position strong { display: block; font-size: 1rem; line-height: 1.5; }
+  .position p { margin: .2rem 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+  .current .dates { color: var(--accent); }
+  .current .position::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+  @media (max-width: 850px) {
+    .timelines { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 450px) {
+    .timeline li { display: block; position: relative; padding: 0 0 1.15rem 1rem; border-inline-start: 1px solid var(--line); }
+    .timeline li:last-child { padding-bottom: 0; }
+    .position { position: static; border: 0; padding: 0; }
+    .dates { display: block; margin-bottom: .18rem; }
+  }
+</style>

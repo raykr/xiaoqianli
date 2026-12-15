@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { SITE } from "../config/site";
+import { isFirstOrCorresponding } from "../lib/publications";
+import Icon from "./Icon.astro";
+import JournalBadges from "./JournalBadges.astro";
+import ProfileAuthor from "./ProfileAuthor.astro";
+import ReferenceOptions from "./ReferenceOptions.astro";
+
+interface Props { entry: CollectionEntry<"publications">; featured?: boolean; areas?: string[] }
+const { entry, featured, areas } = Astro.props;
+const Info = featured === undefined ? Fragment : "div";
+const { title, authors, venue, year, type, doi, externalUrl, preprintUrl, description, tags } = entry.data;
+const authorList = authors.split(/,\s*/);
+const firstOrCorresponding = isFirstOrCorresponding(entry.data);
+const abbreviated = authorList.length > 20;
+const localPath = `/papers/${entry.id}.pdf`;
+const hasPdf = existsSync(join(process.cwd(), "public", localPath));
+const pdf = hasPdf ? localPath : entry.data.pdfUrl;
+const searchable = [entry.id, title, authors, venue, type, year, doi, description, ...tags, entry.data.booktitle, externalUrl, preprintUrl].filter(Boolean).join(" ").toLowerCase();
+---
+<li class:list={["publication-card", "entry", { article: type === "Journal", inproceedings: type === "Conference" }]} id={entry.id} data-work data-areas={areas?.join(" ")} data-type={type} data-first-or-corresponding={firstOrCorresponding ? "" : undefined} data-text={searchable} data-featured={featured ? "" : undefined} data-topics={featured !== undefined ? tags.join("|") : undefined} itemscope itemtype="https://schema.org/ScholarlyArticle">
+  <Info class="publication-info">
+    <slot name="venue-tile" />
+    <h4 itemprop="name">{externalUrl ? <a href={externalUrl} target="_blank" rel="noopener noreferrer">{title}</a> : title}</h4>
+    <cite class="data">
+      <span class="paper-meta"><span class="paper-kind">{type}</span><i aria-hidden="true"></i><span itemprop="isPartOf" itemscope itemtype={type === "Journal" ? "https://schema.org/Periodical" : "https://schema.org/CreativeWork"}><span itemprop="name">{venue}</span></span>{entry.data.status && <span class="paper-kind"> ({entry.data.status})</span>}</span>
+    </cite>
+    {(type === "Journal" || type === "Conference") && <JournalBadges venue={venue} journal={type === "Journal"} />}
+    <div class="authors">
+      <span id={`authors-${entry.id}`}>{authorList.map((author, index) =>
+        <span class:list={[{ "author-extra": abbreviated && index >= 3 && author !== SITE.author }]}>
+          {index > 0 && ", "}{abbreviated && index > 3 && author === SITE.author && <span class="author-gap">… </span>}{author === SITE.author ? <ProfileAuthor corresponding={entry.data.isCorrespondingAuthor}>{author}</ProfileAuthor> : author}
+        </span>)}</span>
+      {abbreviated && <button type="button" class="more-authors" aria-controls={`authors-${entry.id}`} aria-expanded="true" hidden>All {authorList.length} authors</button>}
+    </div>
+    <slot name="topics" />
+  </Info>
+  <div class="paper-links">
+    {externalUrl && <a href={externalUrl} target="_blank" rel="noopener noreferrer"><Icon name="paper" />Paper</a>}
+    {pdf && <a href={pdf} title={hasPdf ? entry.data.pdfVersion : "PDF at publisher"} download={hasPdf ? `${entry.id}.pdf` : undefined} target={hasPdf ? undefined : "_blank"} rel={hasPdf ? undefined : "noopener noreferrer"}><Icon name="pdf" />PDF</a>}
+    {entry.data.codeUrl && <a href={entry.data.codeUrl} title={entry.data.codeLabel} target="_blank" rel="noopener noreferrer"><Icon name="code" />Code</a>}
+    <ReferenceOptions entry={entry} />
+  </div>
+</li>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".more-authors")) {
+    const allAuthorsLabel = button.textContent;
+    button.setAttribute("aria-expanded", "false");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const expand = button.getAttribute("aria-expanded") === "false";
+      button.setAttribute("aria-expanded", String(expand));
+      button.textContent = expand ? "Show fewer authors" : allAuthorsLabel;
+    });
+  }
+</script>

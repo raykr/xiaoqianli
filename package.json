@@ -1,0 +1,24 @@
+{
+  "name": "xiaoqian-li-academic-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Academic portfolio of Xiaoqian Li, built with Academic Portfolio Astro.",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4331",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.2",
+    "@fontsource/inter": "5.2.8",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.1.6",
+    "tailwindcss": "4.3.3"
+  }
+}

@@ -1,0 +1,5 @@
+---
+interface Props { corresponding?: boolean }
+const { corresponding } = Astro.props;
+---
+<strong><slot />{corresponding && <sup class="corresponding-author" role="img" aria-label="Corresponding author" title="Corresponding author">*</sup>}</strong>

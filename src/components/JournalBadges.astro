@@ -1,0 +1,29 @@
+---
+import { ccfGrades, journalMetrics } from "../config/journalMetrics";
+interface Props { venue: string; journal: boolean }
+const { venue, journal } = Astro.props;
+const metrics = journal ? journalMetrics[venue] : undefined;
+const ccf = ccfGrades[venue];
+const quartiles = [...new Set(metrics?.quartiles.map((entry) => entry.quartile))].sort().join(" / ");
+---
+{(metrics || ccf) && <div class="journal-metrics">
+  {metrics && <span>IF <b>{metrics.impactFactor.toFixed(1)}</b></span>}
+  {quartiles && <span>JCR <b>{quartiles}</b></span>}
+  {metrics?.cas && <span lang="zh-CN">中科院 <b>{metrics.cas.zone}区</b></span>}
+  {ccf && <span>CCF <b>{ccf}</b></span>}
+</div>}
+<script>
+  for (const venue of document.querySelectorAll("cite.data")) {
+    const update = () => {
+      for (const badge of venue.querySelectorAll<HTMLElement>(".easyscholar-ranking")) {
+        const label = badge.textContent.trim();
+        // easyScholar uses the venue name as both the title badge's text and tooltip.
+        const isName = badge.classList.contains("easyscholar-5") && label !== "" && label === badge.title.trim();
+        const empty = /^(?:(?:IF|JIF|JCR|CCF|SCI|SSCI|中科院(?:分区)?)\s*)?[-–—\s]*$/i.test(label);
+        badge.toggleAttribute("data-hide-badge", isName || empty);
+      }
+    };
+    new MutationObserver(update).observe(venue, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title"] });
+    update();
+  }
+</script>

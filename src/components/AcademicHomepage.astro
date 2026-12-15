@@ -1,0 +1,238 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "./Icon.astro";
+import ExperienceTimeline from "./ExperienceTimeline.astro";
+import PreviewPublications from "./PreviewPublications.astro";
+import { SITE, SOCIALS } from "../config/site";
+import { newestFirst } from "../lib/publications";
+import portrait from "../../images/xiaoqian-li.png";
+import "../styles/folio.css";
+
+interface Props {
+  zh: boolean;
+}
+const { zh } = Astro.props;
+const t = (cn: string, en: string) => zh ? cn : en;
+const { author: name, chineseName } = SITE;
+const works = (await getCollection("publications")).sort(newestFirst);
+const updates: Record<string, string> = {
+  "markov-jump": t("多重扰动下马尔可夫跳变系统的复合控制研究在线发表于 Journal of Systems and Control Engineering。", "Our paper on composite control of Markov jump systems under multiple disturbances appeared online in the Journal of Systems and Control Engineering."),
+  "nash-coupled-control": t("关于纳什耦合非线性离散时间系统的研究发表于 IJICS，提出具有超线性收敛性的控制算法。", "Our paper on superlinearly convergent algorithms for Nash-coupled nonlinear control appeared in IJICS."),
+  cogmorph: t("文生图模型安全研究 CogMorph 发表于 IEEE Transactions on Dependable and Secure Computing。", "CogMorph, our study of text-to-image model safety, appeared in IEEE Transactions on Dependable and Secure Computing."),
+  "regular-riccati": t("关于连续时间混合 H₂/H∞ 控制中正则 Riccati 方程的研究发表于 ICAIS–ISAS。", "Our analysis of regular Riccati equations in continuous-time mixed H₂/H∞ control appeared at ICAIS–ISAS."),
+  "optimal-control": t("基于 Stackelberg 策略的分层决策与滤波研究发表于 IEEE Transactions on Automatic Control。", "Our work on hierarchical control and filtering using Stackelberg strategies appeared in IEEE Transactions on Automatic Control."),
+};
+const news = works.filter(w => updates[w.id]);
+const headline = (w: typeof works[number]) => updates[w.id];
+const month = (date: string) => new Intl.DateTimeFormat(t("zh-CN","en"), { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date));
+const contact = SOCIALS.find(s => s.label === "Email")!;
+const directions = [
+  {
+    key: "control", title: t("最优控制与滤波", "Optimal control and filtering"), label: t("最优控制", "Optimal Control"),
+    text: t("研究输入时滞和外部扰动如何影响系统性能，求解混合 H₂/H∞ 控制与滤波问题。", "I study how input delays and disturbances affect performance in mixed H₂/H∞ control and filtering."),
+    tags: ["Optimal Control", "Robust Control", "Stochastic Systems", "State Estimation", "Feedback Control"], color: "#9b3435",
+  },
+  {
+    key: "games", title: t("动态博弈与分层决策", "Dynamic games"), label: t("博弈论", "Game Theory"),
+    text: t("用 Nash 和 Stackelberg 博弈分析多方决策，研究信息不对称时各方如何选择策略。", "I use Nash and Stackelberg games to study how decision makers choose strategies when they have different information."),
+    tags: ["Nash Games", "Game Theory", "Stackelberg Strategy"], color: "#416784",
+  },
+  {
+    key: "learning", title: t("强化学习与智能控制", "Reinforcement learning"), label: t("强化学习", "Reinforcement Learning"),
+    text: t("在系统模型未知时，通过在线学习实现轨迹跟踪，并评估多智能体策略的鲁棒性。", "I study online learning for trajectory tracking with unknown dynamics and evaluate the robustness of multi-agent policies."),
+    tags: ["Multi-Agent RL", "Reinforcement Learning", "Optimization"], color: "#587345",
+  },
+];
+const stats = [
+  [works.length, t("收录论文","Papers")], [works.filter(w => w.data.type === "Journal").length,t("期刊论文","Journal articles")],
+  [works.filter(w => w.data.type === "Conference").length,t("会议论文","Conference papers")], [works.filter(w => w.data.authors.startsWith(name + ",")).length,t("第一作者","First author")],
+];
+const faculty = "https://math.tsu.edu.cn/_t2453/jxtd/list.psp";
+const team = SOCIALS[1].href;
+const projects = [
+  {
+    title: t("具有输入时滞的随机 Stackelberg 博弈控制及应用", "Stochastic Stackelberg games with input delay and their applications"),
+    fund: t("国家自然科学基金青年科学基金项目", "National Natural Science Foundation of China · Young Scientists Fund"),
+    period: "2021.01–2023.12", id: "62003234", amount: t("24 万元", "CNY 240,000"),
+  },
+  {
+    title: t("基于 Stackelberg 博弈理论的随机系统混合 H₂/H∞ 最优控制问题研究", "Mixed H₂/H∞ optimal control of stochastic systems using Stackelberg games"),
+    fund: t("山东省自然科学基金青年基金项目", "Shandong Provincial Natural Science Foundation · Young Scientists Fund"),
+    period: "2021.01–2023.12", id: "ZR2020QF048", amount: t("13 万元", "CNY 130,000"),
+  },
+  {
+    title: t("基于博弈论的随机系统最优控制分析与研究", "Game-theoretic analysis of optimal control for stochastic systems"),
+    fund: t("山东省教育厅 · 山东省高等学校青创科技计划创新团队项目", "Shandong Provincial Department of Education · University Youth Innovation Team Program"),
+    period: "2021.12–2024.11", amount: t("50 万元", "CNY 500,000"),
+  },
+  {
+    title: t("基于云计算的供应链平台建设及最优化分析", "Cloud-based supply chain platform development and optimization"),
+    fund: t("山东富源众邦电子有限公司 · 横向项目", "Shandong Fuyuan Zhongbang Electronics Co., Ltd. · Contract research"),
+    period: "2021.08–2023.08", amount: t("30 万元", "CNY 300,000"),
+  },
+  {
+    title: t("泰山学人 1958 人才工程", "Taishan Scholars 1958 Talent Program"),
+    fund: t("泰山学院 · 校级人才项目", "Taishan University · Talent program"),
+    period: "2021.09–2024.08", amount: t("20 万元", "CNY 200,000"),
+  },
+  {
+    title: t("中学数学教育与非线性控制", "Secondary mathematics education and nonlinear control"),
+    fund: t("泰山学院 · 校级优秀科研创新团队", "Taishan University · Outstanding Research and Innovation Team"),
+    period: "2023.01–2025.12", amount: t("150 万元", "CNY 1,500,000"),
+  },
+];
+const honors = [
+  {
+    category: t("人才项目", "Talent programs"),
+    entries: [
+      { year: 2021, url: faculty, title: t("“1958”人才工程青年才俊", "Young Talent, 1958 Talent Program"), detail: t("泰山学院", "Taishan University") },
+    ],
+  },
+  {
+    category: t("竞赛指导", "Competition mentoring"),
+    entries: [
+      { year: 2019, url: faculty, title: t("全国大学生数学建模竞赛 · 山东赛区二等奖", "Second Prize, Shandong Division"), detail: t("指导教师", "China Undergraduate Mathematical Contest in Modeling · Faculty advisor") },
+    ],
+  },
+  {
+    category: t("学术荣誉", "Academic honors"),
+    entries: [
+      {
+        year: 2026, url: "https://www.tsu.edu.cn/2026/0331/c8346a133966/page.htm",
+        title: t("2025 年度山东省自动化学会自然科学（张嗣瀛奖）一等奖", "2025 Zhang Siying Award for Natural Science · First Prize, Shandong Association of Automation"),
+        detail: t("分层决策系统的最优控制与博弈理论研究", "Optimal control and game theory in hierarchical decision systems"),
+        credit: t("2026 年 1 月 · 排名 1/3 · 与鞠培军、国忠金共同获得", "January 2026 · First of three recipients, with Peijun Ju and Zhongjin Guo"),
+      },
+      {
+        year: 2025,
+        title: t("泰安市第十七届自然科学优秀学术论文二等奖", "Second Prize, 17th Tai’an Awards for Outstanding Papers in the Natural Sciences"),
+        detail: t("基于 Stackelberg 博弈的 H∞ 鲁棒优化控制方法及其在分层决策系统中的应用", "Robust H∞ optimal control via Stackelberg games and its application to hierarchical decision systems"),
+        credit: t("2025 年 8 月 · 并列第 1，共 4 人", "August 2025 · Joint first of four recipients"),
+      },
+      {
+        year: 2024,
+        title: t("泰安市第十六届自然科学优秀学术论文一等奖", "First Prize, 16th Tai’an Awards for Outstanding Papers in the Natural Sciences"),
+        detail: t("一类随机分数阶泛函微分方程的依分布 S 渐近 ω 周期", "S-asymptotically ω-periodic solutions in distribution for stochastic fractional functional differential equations"),
+        credit: t("2024 年 7 月 · 排名 2/3", "July 2024 · Second of three recipients"),
+      },
+      {
+        year: 2023, url: "#book",
+        title: t("泰山学院优秀科研成果奖三等奖", "Third Prize for Outstanding Research Achievements, Taishan University"),
+        detail: t("Stackelberg 模型在非合作博弈控制问题中的应用研究", "Applications of the Stackelberg Model to Control Problems in Noncooperative Games"),
+        credit: t("2023 年 12 月 · 独立获奖", "December 2023 · Sole recipient"),
+      },
+      {
+        year: 2021, url: faculty,
+        title: t("泰山学院优秀科研成果奖二等奖", "Second Prize for Outstanding Research Achievements, Taishan University"),
+        detail: t("基于 Stackelberg 博弈的带 H∞ 约束的时滞线性二次型最优控制问题研究", "Stackelberg games for linear-quadratic optimal control with time delays and H∞ constraints"),
+        credit: t("2021 年 12 月 · 独立获奖", "December 2021 · Sole recipient"),
+      },
+    ],
+  },
+];
+const nav = [["news", t("新闻","News")], ["research", t("研究","Research")], ["projects", t("项目","Projects")], ["honors", t("获奖","Awards")], ["book", t("专著","Book")], ["pubs", t("论文","Papers")], ["experience", t("履历","Experience")]];
+---
+<BaseLayout lang={t("zh-CN","en")} title={t("李小倩 · 学术主页","Xiaoqian Li · Academic homepage")}>
+  <div class="folio">
+    <a class="skip-link" href="#pubs">{t("跳至论文", "Skip to publications")}</a>
+    <header class="folio-bar">
+      <div class="folio-width bar-inner">
+        <a class="folio-sign" href="#about"><span class="folio-seal" aria-hidden="true">李</span>{t(chineseName, name)}</a>
+        <nav aria-label={t("站内导航","Main navigation")}>{nav.map(([id,label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+        <div class="bar-actions">
+          <a class="contact-link" href={contact.href}>{t("联系我","Contact")} →</a>
+          <a class="locale-link" href={zh ? "/en/" : "/"} hreflang={zh ? "en" : "zh-CN"} aria-label={t("Switch to English","切换到中文")}><b>{t("中文","EN")}</b> / {t("EN","中文")}</a>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label={t("切换配色","Toggle color theme")}><span class="light-icon"><Icon name="moon" /></span><span class="dark-icon"><Icon name="sun" /></span></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="about" class="folio-hero">
+        <div class="folio-width">
+          <div class="hero-top">
+            <div>
+              <h1>{zh ? <>{chineseName.slice(0,1)}<em>{chineseName.slice(1)}</em></> : <>{name.split(" ")[0]} <em>{name.split(" ").slice(1).join(" ")}</em></>}</h1>
+              <p class="hero-subtitle" lang={zh ? "en" : "zh-CN"}>{zh ? name : chineseName} <span aria-hidden="true">·</span> {t("Taishan University","泰山学院")}</p>
+              <div class="role-links"><span>{t("副教授 · 数学与统计学院", "Associate Professor · School of Mathematics and Statistics")}</span><a href={SOCIALS[1].href} target="_blank" rel="noopener noreferrer">{t("研究团队", "Research team")} ↗</a></div>
+            </div>
+            <div class="folio-portrait"><Image src={portrait} width={480} format="webp" alt={t("李小倩的照片","Portrait of Xiaoqian Li")} loading="eager" fetchpriority="high" /></div>
+          </div>
+          <div class="folio-bio">{zh ? <>
+            <p>我在<strong>泰山学院数学与统计学院</strong>任教，带领博弈论与最优控制创新团队。</p>
+            <p>我研究随机系统的最优控制，尤其关注信息不对称和输入时滞如何影响多方决策，并探索用强化学习求解分层控制问题。</p>
+          </> : <>
+            <p>I am an associate professor in the <strong>School of Mathematics and Statistics at Taishan University</strong>, where I lead the research team on game theory and optimal control.</p>
+            <p>I study how asymmetric information and input delays affect decisions in stochastic systems. I also use reinforcement learning to solve hierarchical control problems.</p>
+          </>}</div>
+          <div id="research" class="directions">{directions.map(d =>
+            <a href="#pubs" data-area-link={d.key}><h2>{d.title} <span aria-hidden="true">↘</span></h2><p>{d.text}</p></a>
+          )}</div>
+          <dl class="folio-stats">{stats.map(([value,label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </div>
+      </section>
+      <section class="folio-section" id="news"><div class="folio-width">
+        <div class="folio-heading"><h2>{t("新闻动态","News")}</h2></div>
+        <div class="headlines">{news.slice(0,3).map(w => <article>
+          <time datetime={w.data.date}>{month(w.data.date)}</time><h3>{headline(w)}</h3>
+          {w.data.externalUrl && <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{t("论文","Paper")} →</a>}
+        </article>)}</div>
+        {news.length > 3 && <details class="news-archive"><summary>{t("更早的动态","Earlier updates")}</summary><ul>{news.slice(3).map(w => <li>
+          <time datetime={w.data.date}>{month(w.data.date)}</time>
+          {w.data.externalUrl ? <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{headline(w)} ↗</a> : <span>{headline(w)}</span>}
+        </li>)}</ul></details>}
+      </div></section>
+      <section class="folio-section" id="projects"><div class="folio-width">
+        <div class="folio-heading"><h2>{t("科研项目","Research projects")}</h2><a class="export" href={team}>{t("团队介绍","Research team")} ↗</a></div>
+        <div class="grant-list">{projects.map(project => <article>
+          <span>{t("主持", "Principal investigator")} · {project.period}</span>
+          <h3>{project.title}</h3>
+          <p>{project.fund}</p>
+          <footer>{project.id && project.id + " · "}{project.amount}</footer>
+        </article>)}</div>
+        <p class="grant-note">{t("另参与国家自然科学基金项目 2 项。", "I also participated in two other NSFC projects.")} <a href={faculty}>{t("学院介绍", "Faculty profile")} ↗</a></p>
+      </div></section>
+      <section class="folio-section" id="honors"><div class="folio-width">
+        <div class="folio-heading"><h2>{t("获奖与荣誉","Awards and honors")}</h2></div>
+        <div class="honors-grid">{honors.map(({ category, entries }) =>
+          <article>
+            <h3>{category}<span>{entries.length} {t("项", entries.length === 1 ? "award" : "awards")}</span></h3>
+            <ul class="honors-list">{entries.map(h => <li>
+              <time datetime={String(h.year)}>{h.year}</time>
+              <div>
+                <strong>{h.url ? <a href={h.url}>{h.title}</a> : h.title}</strong>
+                <p>{h.detail}</p>
+                { "credit" in h && <p>{h.credit}</p>}
+              </div>
+            </li>)}</ul>
+          </article>
+        )}</div>
+      </div></section>
+      <section class="folio-section" id="book"><div class="folio-width">
+        <div class="folio-heading"><h2>{t("学术专著","Monograph")}</h2></div>
+        <div class="grant-list"><article>
+          <span>{t("李小倩 著 · 清华大学出版社 · 2022 年 8 月", "Xiaoqian Li · Tsinghua University Press · August 2022")}</span>
+          <h3 lang="zh-CN">Stackelberg 模型在非合作博弈控制问题中的应用研究</h3>
+          {!zh && <p><em>Applications of the Stackelberg Model to Control Problems in Noncooperative Games</em> (in Chinese)</p>}
+          <p>{t("本书运用极值原理、Stackelberg 博弈和正则 Riccati 方法，研究存在时滞、乘性噪声或半正定控制权重时的混合 H₂/H∞ 控制问题。", "The book uses the maximum principle, Stackelberg games and regular Riccati equations to study mixed H₂/H∞ control with time delays, multiplicative noise or semidefinite control weights.")}</p>
+          <footer>ISBN 978-7-302-61491-3</footer>
+        </article></div>
+      </div></section>
+      <PreviewPublications works={works} zh={zh} areas={directions} />
+      <ExperienceTimeline zh={zh} />
+    </main>
+    <footer class="folio-footer"><div class="folio-width">
+      <div><strong>{t(chineseName,name)}</strong><p>{t("泰山学院 · 中国泰安", "Taishan University · Tai’an, China")}</p></div>
+      <div class="footer-profiles">{SOCIALS.map(s => <a href={s.href} target={s.label === "Email" ? undefined : "_blank"} rel={s.label === "Email" ? undefined : "noopener noreferrer"}>{s.label}</a>)}</div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} {name}</span><a href="#about">{t("回到顶部","Back to top")} ↑</a></div>
+    </div></footer>
+  </div>
+</BaseLayout>
+<script>
+  const languageLink = document.querySelector<HTMLAnchorElement>(".locale-link")!;
+  const localePath = languageLink.pathname;
+  function syncLanguageLink() { languageLink.href = localePath + location.hash; }
+  syncLanguageLink();
+  window.addEventListener("hashchange", syncLanguageLink);
+</script>

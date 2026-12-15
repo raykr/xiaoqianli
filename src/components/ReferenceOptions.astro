@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { SITE } from "../config/site";
+import { bibtex, references } from "../lib/publications";
+import CitationText from "./CitationText.astro";
+
+interface Props { entry: CollectionEntry<"publications"> }
+const { entry } = Astro.props;
+const { full, short } = references(entry.data);
+const formats = [
+  { label: "BibTeX", text: bibtex(entry), preformatted: true },
+  { label: "IEEE", text: full, highlight: SITE.author, corresponding: entry.data.isCorrespondingAuthor },
+  { label: "Short", text: short },
+];
+---
+{formats.map(({ label, text, preformatted, highlight, corresponding }) => (
+  <details class="reference-option" name={`citations-${entry.id}`}>
+    <summary>{label}</summary>
+    <CitationText text={text} preformatted={preformatted} highlight={highlight} corresponding={corresponding} />
+  </details>
+))}
