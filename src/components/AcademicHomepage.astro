@@ -7,6 +7,7 @@ import ExperienceTimeline from "./ExperienceTimeline.astro";
 import PreviewPublications from "./PreviewPublications.astro";
 import { SITE, SOCIALS } from "../config/site";
 import { newestFirst } from "../lib/publications";
+import bookCover from "../../images/stackelberg-cover.jpg";
 import portrait from "../../images/xiaoqian-li.png";
 import "../styles/folio.css";
 
@@ -211,12 +212,15 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
       </div></section>
       <section class="folio-section" id="book"><div class="folio-width">
         <div class="folio-heading"><h2>{t("学术专著","Monograph")}</h2></div>
-        <div class="grant-list"><article>
-          <span>{t("李小倩 著 · 清华大学出版社 · 2022 年 8 月", "Xiaoqian Li · Tsinghua University Press · August 2022")}</span>
-          <h3 lang="zh-CN">Stackelberg 模型在非合作博弈控制问题中的应用研究</h3>
-          {!zh && <p><em>Applications of the Stackelberg Model to Control Problems in Noncooperative Games</em> (in Chinese)</p>}
-          <p>{t("本书运用极值原理、Stackelberg 博弈和正则 Riccati 方法，研究存在时滞、乘性噪声或半正定控制权重时的混合 H₂/H∞ 控制问题。", "The book uses the maximum principle, Stackelberg games and regular Riccati equations to study mixed H₂/H∞ control with time delays, multiplicative noise or semidefinite control weights.")}</p>
-          <footer>ISBN 978-7-302-61491-3</footer>
+        <div class="grant-list"><article class="book-card">
+          <img src={bookCover.src} width="244" height="350" loading="lazy" alt={t("《Stackelberg 模型在非合作博弈控制问题中的应用研究》封面", "Cover of Xiaoqian Li’s monograph on Stackelberg games")} />
+          <div>
+            <span>{t("李小倩 著 · 清华大学出版社 · 2022 年 8 月", "Xiaoqian Li · Tsinghua University Press · August 2022")}</span>
+            <h3 lang="zh-CN">Stackelberg 模型在非合作博弈控制问题中的应用研究</h3>
+            {!zh && <p><em>Applications of the Stackelberg Model to Control Problems in Noncooperative Games</em> (in Chinese)</p>}
+            <p>{t("本书运用极值原理、Stackelberg 博弈和正则 Riccati 方法，研究存在时滞、乘性噪声或半正定控制权重时的混合 H₂/H∞ 控制问题。", "The book uses the maximum principle, Stackelberg games and regular Riccati equations to study mixed H₂/H∞ control with time delays, multiplicative noise or semidefinite control weights.")}</p>
+            <footer>ISBN 978-7-302-61491-3</footer>
+          </div>
         </article></div>
       </div></section>
       <PreviewPublications works={works} zh={zh} areas={directions} />
