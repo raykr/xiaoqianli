@@ -56,32 +56,32 @@ const projects = [
   {
     title: t("具有输入时滞的随机 Stackelberg 博弈控制及应用", "Stochastic Stackelberg games with input delay and their applications"),
     fund: t("国家自然科学基金青年科学基金项目", "National Natural Science Foundation of China · Young Scientists Fund"),
-    period: "2021.01–2023.12", id: "62003234", amount: t("24 万元", "CNY 240,000"),
+    period: "2021.01–2023.12",
   },
   {
     title: t("基于 Stackelberg 博弈理论的随机系统混合 H₂/H∞ 最优控制问题研究", "Mixed H₂/H∞ optimal control of stochastic systems using Stackelberg games"),
     fund: t("山东省自然科学基金青年基金项目", "Shandong Provincial Natural Science Foundation · Young Scientists Fund"),
-    period: "2021.01–2023.12", id: "ZR2020QF048", amount: t("13 万元", "CNY 130,000"),
+    period: "2021.01–2023.12",
   },
   {
     title: t("基于博弈论的随机系统最优控制分析与研究", "Game-theoretic analysis of optimal control for stochastic systems"),
     fund: t("山东省教育厅 · 山东省高等学校青创科技计划创新团队项目", "Shandong Provincial Department of Education · University Youth Innovation Team Program"),
-    period: "2021.12–2024.11", amount: t("50 万元", "CNY 500,000"),
+    period: "2021.12–2024.11",
   },
   {
     title: t("基于云计算的供应链平台建设及最优化分析", "Cloud-based supply chain platform development and optimization"),
     fund: t("山东富源众邦电子有限公司 · 横向项目", "Shandong Fuyuan Zhongbang Electronics Co., Ltd. · Contract research"),
-    period: "2021.08–2023.08", amount: t("30 万元", "CNY 300,000"),
+    period: "2021.08–2023.08",
   },
   {
     title: t("泰山学人 1958 人才工程", "Taishan Scholars 1958 Talent Program"),
     fund: t("泰山学院 · 校级人才项目", "Taishan University · Talent program"),
-    period: "2021.09–2024.08", amount: t("20 万元", "CNY 200,000"),
+    period: "2021.09–2024.08",
   },
   {
     title: t("中学数学教育与非线性控制", "Secondary mathematics education and nonlinear control"),
     fund: t("泰山学院 · 校级优秀科研创新团队", "Taishan University · Outstanding Research and Innovation Team"),
-    period: "2023.01–2025.12", amount: t("150 万元", "CNY 1,500,000"),
+    period: "2023.01–2025.12",
   },
 ];
 const honors = [
@@ -190,7 +190,6 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
           <span>{t("主持", "Principal investigator")} · {project.period}</span>
           <h3>{project.title}</h3>
           <p>{project.fund}</p>
-          <footer>{project.id && project.id + " · "}{project.amount}</footer>
         </article>)}</div>
         <p class="grant-note">{t("另参与国家自然科学基金项目 2 项。", "I also participated in two other NSFC projects.")} <a href={faculty}>{t("学院介绍", "Faculty profile")} ↗</a></p>
       </div></section>
