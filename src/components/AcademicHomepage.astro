@@ -143,7 +143,7 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
         <nav aria-label={t("站内导航","Main navigation")}>{nav.map(([id,label]) => <a href={`#${id}`}>{label}</a>)}</nav>
         <div class="bar-actions">
           <a class="contact-link" href={contact.href}>{t("联系我","Contact")} →</a>
-          <a class="locale-link" href={zh ? "/en/" : "/"} hreflang={zh ? "en" : "zh-CN"} aria-label={t("Switch to English","切换到中文")}><b>{t("中文","EN")}</b> / {t("EN","中文")}</a>
+          <a class="locale-link" href={import.meta.env.BASE_URL + (zh ? "en/" : "")} hreflang={zh ? "en" : "zh-CN"} aria-label={t("Switch to English","切换到中文")}><b>{t("中文","EN")}</b> / {t("EN","中文")}</a>
           <button type="button" class="theme-toggle" data-theme-toggle aria-label={t("切换配色","Toggle color theme")}><span class="light-icon"><Icon name="moon" /></span><span class="dark-icon"><Icon name="sun" /></span></button>
         </div>
       </div>

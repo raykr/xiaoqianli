@@ -18,7 +18,7 @@ const firstOrCorresponding = isFirstOrCorresponding(entry.data);
 const abbreviated = authorList.length > 20;
 const localPath = `/papers/${entry.id}.pdf`;
 const hasPdf = existsSync(join(process.cwd(), "public", localPath));
-const pdf = hasPdf ? localPath : entry.data.pdfUrl;
+const pdf = hasPdf ? import.meta.env.BASE_URL + localPath.slice(1) : entry.data.pdfUrl;
 const searchable = [entry.id, title, authors, venue, type, year, doi, description, ...tags, entry.data.booktitle, externalUrl, preprintUrl].filter(Boolean).join(" ").toLowerCase();
 ---
 <li class:list={["publication-card", "entry", { article: type === "Journal", inproceedings: type === "Conference" }]} id={entry.id} data-work data-areas={areas?.join(" ")} data-type={type} data-first-or-corresponding={firstOrCorresponding ? "" : undefined} data-text={searchable} data-featured={featured ? "" : undefined} data-topics={featured !== undefined ? tags.join("|") : undefined} itemscope itemtype="https://schema.org/ScholarlyArticle">
