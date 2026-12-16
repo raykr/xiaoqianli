@@ -143,9 +143,9 @@ const honors = [
   },
 ];
 const software = [
-  { id: "2025SR2465425", title: t("随机多智能体系统控制与决策软件", "Control and Decision-Making Software for Stochastic Multi-Agent Systems") },
-  { id: "2025SR2465458", title: t("基于Stackelberg博弈的随机多智能体系统", "Stochastic Multi-Agent System Based on Stackelberg Games") },
-  { id: "2025SR2468323", title: t("面向不对称信息的随机博弈控制软件", "Stochastic Game Control Software for Asymmetric Information") },
+  { year: 2025, title: t("随机多智能体系统控制与决策软件", "Control and Decision-Making Software for Stochastic Multi-Agent Systems") },
+  { year: 2025, title: t("基于Stackelberg博弈的随机多智能体系统", "Stochastic Multi-Agent System Based on Stackelberg Games") },
+  { year: 2025, title: t("面向不对称信息的随机博弈控制软件", "Stochastic Game Control Software for Asymmetric Information") },
 ];
 const nav = [["news", t("新闻","News")], ["research", t("研究","Research")], ["projects", t("项目","Projects")], ["honors", t("获奖","Awards")], ["book", t("专著","Book")], ["software", t("软著","Software")], ["pubs", t("论文","Papers")], ["experience", t("履历","Experience")]];
 ---
@@ -241,9 +241,8 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
         <div class="grant-list">{software.map(item => <article>
           <span>V1.0</span>
           <h3>{item.title}</h3>
-          <footer>{t("登记号", "Registration No.")} {item.id}</footer>
+          <footer><time datetime={String(item.year)}>{item.year}{zh && " 年"}</time></footer>
         </article>)}</div>
-        <p class="grant-note">{t("著作权人：泰山学院", "Copyright holder: Taishan University")} · <time datetime="2025-12-23">{t("登记日期：2025 年 12 月 23 日", "Registered on December 23, 2025")}</time></p>
       </div></section>
       <PreviewPublications works={works} zh={zh} areas={directions} />
       <ExperienceTimeline zh={zh} />
