@@ -25,7 +25,7 @@ const updates: Record<string, string> = {
   "regular-riccati": t("关于连续时间混合 H₂/H∞ 控制中正则 Riccati 方程的研究发表于 ICAIS–ISAS。", "Our analysis of regular Riccati equations in continuous-time mixed H₂/H∞ control appeared at ICAIS–ISAS."),
   "optimal-control": t("基于 Stackelberg 策略的分层决策与滤波研究发表于 IEEE Transactions on Automatic Control。", "Our work on hierarchical control and filtering using Stackelberg strategies appeared in IEEE Transactions on Automatic Control."),
 };
-const youthAward = t("泰山学院第一届科技创新青年奖", "Inaugural Taishan University Youth Award for Scientific and Technological Innovation");
+const youthAward = t("泰山学院科技创新青年奖", "Taishan University Youth Award for Scientific and Technological Innovation");
 const news = [
   { date: "2026-12-15", title: youthAward, url: "#honors" },
   ...works.filter(w => updates[w.id]).map(w => ({ date: w.data.date, title: updates[w.id], url: w.data.externalUrl })),
