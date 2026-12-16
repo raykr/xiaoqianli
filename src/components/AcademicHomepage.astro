@@ -30,7 +30,9 @@ const news = [
   { date: "2026-12-15", title: youthAward, url: "#honors" },
   ...works.filter(w => updates[w.id]).map(w => ({ date: w.data.date, title: updates[w.id], url: w.data.externalUrl })),
 ].sort((a, b) => b.date.localeCompare(a.date));
-const month = (date: string) => new Intl.DateTimeFormat(t("zh-CN","en"), { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date));
+const month = (date: string) => zh
+  ? `${date.slice(0, 4)} 年 ${date.slice(5, 7)} 月`
+  : new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date));
 const contact = SOCIALS.find(s => s.label === "Email")!;
 const directions = [
   {
