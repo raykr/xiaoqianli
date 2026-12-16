@@ -2,18 +2,27 @@
 interface Props { zh: boolean }
 const { zh } = Astro.props;
 const t = (cn: string, en: string) => zh ? cn : en;
+const services = [
+  { name: t("中国自动化学会青年工作委员会", "Youth Working Committee, Chinese Association of Automation"), url: "https://www.caayac.org.cn/", role: t("委员", "Member") },
+  {
+    name: "The International Journal of Intelligent Control and Systems",
+    url: "https://www.ijics.cn/about/editorial-board",
+    note: t("（2022 年度中国科技期刊卓越行动计划高起点新刊项目）", " (2022 China STM Journal Excellence Action Plan · High-Starting-Point New Journals)"),
+    role: t("编委", "Associate Editor"),
+  },
+];
 const groups = [
   {
-    title: t("工作经历", "Academic appointments"),
+    title: "工作经历", en: "Work Experience",
     entries: [
       { date: t("现任", "Present"), role: t("副教授", "Associate Professor"), place: t("泰山学院 · 数学与统计学院", "School of Mathematics and Statistics, Taishan University") },
       { date: t("兼职", "Adjunct"), role: t("硕士生导师", "Master’s supervisor"), place: t("桂林理工大学、曲阜师范大学", "Guilin University of Technology and Qufu Normal University") },
     ],
   },
   {
-    title: t("教育背景", "Education"),
+    title: "教育背景", en: "Education",
     entries: [
-      { date: "2019", role: t("博士 · 控制科学与工程", "Ph.D. in Control Science and Engineering"), place: t("山东大学", "Shandong University") },
+      { date: "2019", role: t("博士 · 控制科学与工程", "Ph.D. in Control Science and Engineering"), place: t("山东大学", "Shandong University"), advisor: { name: t("张焕水", "Huanshui Zhang"), url: "https://xindian.sdust.edu.cn/info/1045/2404.htm" } },
       { date: "2013", role: t("硕士 · 控制工程", "M.E. in Control Engineering"), place: t("东北大学", "Northeastern University, Shenyang") },
     ],
   },
@@ -23,26 +32,42 @@ const groups = [
   <div class="folio-width">
     <div class="folio-heading"><h2 id="experience-title">{t("履历", "Experience")}</h2></div>
     <div class="timelines">
-      {groups.map(({ title, entries }) => (
+      {groups.map(({ title, en, entries }) => (
         <div class="timeline">
-          <h3>{title}</h3>
-          <ol>{entries.map(({ date, role, place }) => (
+          <h3 class="project-label">{zh && title}<span lang="en">{en}</span></h3>
+          <ol>{entries.map(({ date, role, place, advisor }) => (
             <li>
               <span class="dates">{date}</span>
               <div class="position">
                 <strong>{role}</strong><p>{place}</p>
+                {advisor && <p>{t("导师：", "Advisor: ")}<a class="advisor-link" href={advisor.url} target="_blank" rel="noopener noreferrer">{advisor.name}<span aria-hidden="true"> ↗</span></a></p>}
               </div>
             </li>
           ))}</ol>
         </div>
       ))}
+      <div class="service" id="service">
+        <h3 class="project-label">{zh && "学术兼职"}<span lang="en">Academic Service</span></h3>
+        <ul>{services.map(({ name, role, url, note }) => <li>
+          <span>{url ? <a class="advisor-link" href={url} target="_blank" rel="noopener noreferrer">{name}<span aria-hidden="true"> ↗</span></a> : name}{note && <span class="journal-note">{note}</span>}</span>
+          <small>{role}</small>
+        </li>)}</ul>
+      </div>
     </div>
   </div>
 </section>
 <style>
   .timelines { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; }
-  .timeline { padding: clamp(1.15rem, 2.2vw, 1.8rem); border-radius: .75rem; background: color-mix(in srgb, var(--line) 29%, var(--paper)); }
-  .timeline h3 { margin: 0 0 1.15rem; font-size: 1.1rem; }
+  .timeline, .service { padding: clamp(1.15rem, 2.2vw, 1.8rem); border-radius: .75rem; background: color-mix(in srgb, var(--line) 29%, var(--paper)); }
+  .service { grid-column: 1 / -1; }
+  .timelines h3 { margin: 0; flex-wrap: wrap; padding-bottom: .9rem; border-bottom: 1px solid color-mix(in srgb,var(--accent) 20%,transparent); }
+  .timelines h3 span { font: 600 .75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+  .service ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+  .service li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: .6rem; line-height: 1.55; }
+  .service li + li { margin-top: .6rem; border-top: 1px solid color-mix(in srgb,var(--accent) 12%,transparent); }
+  .journal-note { color: var(--muted); font-size: .88rem; }
+  .service small { flex: none; color: var(--quiet); font: .8rem/1.5 var(--mono); }
+  .timeline h3 { margin-bottom: .85rem; }
   .timeline ol { list-style: none; margin: 0; padding: 0; }
   .timeline li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); }
   .dates { padding-top: .2rem; color: var(--muted); font: .77rem/1.5 var(--mono); white-space: nowrap; }

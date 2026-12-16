@@ -53,35 +53,39 @@ const stats = [
   [works.length, t("收录论文","Papers")], [works.filter(w => w.data.type === "Journal").length,t("期刊论文","Journal articles")],
   [works.filter(w => w.data.type === "Conference").length,t("会议论文","Conference papers")], [works.filter(w => w.data.authors.startsWith(name + ",")).length,t("第一作者","First author")],
 ];
-const faculty = "https://math.tsu.edu.cn/_t2453/jxtd/list.psp";
-const team = SOCIALS[1].href;
 const projects = [
   {
+    label: t("国自然 · 青年基金", "NSFC · Young Scientists Fund"),
     title: t("具有输入时滞的随机 Stackelberg 博弈控制及应用", "Stochastic Stackelberg games with input delay and their applications"),
     fund: t("国家自然科学基金青年科学基金项目", "National Natural Science Foundation of China · Young Scientists Fund"),
     period: "2021.01–2023.12",
   },
   {
+    label: t("省自然 · 青年基金", "Shandong · Young Scientists Fund"),
     title: t("基于 Stackelberg 博弈理论的随机系统混合 H₂/H∞ 最优控制问题研究", "Mixed H₂/H∞ optimal control of stochastic systems using Stackelberg games"),
     fund: t("山东省自然科学基金青年基金项目", "Shandong Provincial Natural Science Foundation · Young Scientists Fund"),
     period: "2021.01–2023.12",
   },
   {
+    label: t("省教育厅 · 青创团队", "Education Department · Youth Innovation Team"),
     title: t("基于博弈论的随机系统最优控制分析与研究", "Game-theoretic analysis of optimal control for stochastic systems"),
     fund: t("山东省教育厅 · 山东省高等学校青创科技计划创新团队项目", "Shandong Provincial Department of Education · University Youth Innovation Team Program"),
     period: "2021.12–2024.11",
   },
   {
+    label: t("横向 · 企业", "Industry · Contract Research"),
     title: t("基于云计算的供应链平台建设及最优化分析", "Cloud-based supply chain platform development and optimization"),
     fund: t("山东富源众邦电子有限公司 · 横向项目", "Shandong Fuyuan Zhongbang Electronics Co., Ltd. · Contract research"),
     period: "2021.08–2023.08",
   },
   {
+    label: t("校级 · 人才工程", "University · Talent Program"),
     title: t("泰山学人 1958 人才工程", "Taishan Scholars 1958 Talent Program"),
     fund: t("泰山学院 · 校级人才项目", "Taishan University · Talent program"),
     period: "2021.09–2024.08",
   },
   {
+    label: t("校级 · 创新团队", "University · Innovation Team"),
     title: t("中学数学教育与非线性控制", "Secondary mathematics education and nonlinear control"),
     fund: t("泰山学院 · 校级优秀科研创新团队", "Taishan University · Outstanding Research and Innovation Team"),
     period: "2023.01–2025.12",
@@ -91,18 +95,28 @@ const honors = [
   {
     category: t("人才项目", "Talent programs"),
     entries: [
-      { year: 2021, url: faculty, title: t("“1958”人才工程青年才俊", "Young Talent, 1958 Talent Program"), detail: t("泰山学院", "Taishan University") },
+      {
+        year: 2025,
+        title: t("第三届泰山学院“优秀教师”荣誉称号", "Outstanding Teacher, Taishan University (3rd edition)"),
+        detail: t("2025 年 9 月 · 中共泰山学院委员会", "September 2025 · CPC Taishan University Committee"),
+      },
+      { year: 2021, title: t("“1958”人才工程青年才俊", "Young Talent, 1958 Talent Program"), detail: t("泰山学院", "Taishan University") },
     ],
   },
   {
     category: t("教学与竞赛指导", "Teaching and mentoring"),
     entries: [
       {
-        year: 2025,
-        title: t("第三届泰山学院“优秀教师”荣誉称号", "Outstanding Teacher, Taishan University (3rd edition)"),
-        detail: t("2025 年 9 月 · 中共泰山学院委员会", "September 2025 · CPC Taishan University Committee"),
+        year: 2024,
+        title: t("第六届全球校园人工智能算法精英大赛 · 全国总决赛二等奖", "Second Prize, National Finals of the 6th Global Campus Artificial Intelligence Algorithm Elite Competition"),
+        detail: t("2024 年 12 月", "December 2024"),
       },
-      { year: 2019, url: faculty, title: t("全国大学生数学建模竞赛 · 山东赛区二等奖", "Second Prize, Shandong Division"), detail: t("指导教师", "China Undergraduate Mathematical Contest in Modeling · Faculty advisor") },
+      {
+        year: 2022,
+        title: t("全国大学生数学建模竞赛 · 山东省二等奖", "Second Prize, Shandong Division of the China Undergraduate Mathematical Contest in Modeling"),
+        detail: t("2022 年 11 月", "November 2022"),
+      },
+      { year: 2019, title: t("全国大学生数学建模竞赛 · 山东赛区二等奖", "Second Prize, Shandong Division"), detail: t("指导教师", "China Undergraduate Mathematical Contest in Modeling · Faculty advisor") },
     ],
   },
   {
@@ -137,7 +151,7 @@ const honors = [
         credit: t("2023 年 12 月 · 独立获奖", "December 2023 · Sole recipient"),
       },
       {
-        year: 2021, url: faculty,
+        year: 2021,
         title: t("泰山学院优秀科研成果奖二等奖", "Second Prize for Outstanding Research Achievements, Taishan University"),
         detail: t("基于 Stackelberg 博弈的带 H∞ 约束的时滞线性二次型最优控制问题研究", "Stackelberg games for linear-quadratic optimal control with time delays and H∞ constraints"),
         credit: t("2021 年 12 月 · 独立获奖", "December 2021 · Sole recipient"),
@@ -150,7 +164,7 @@ const software = [
   { year: 2025, title: t("基于Stackelberg博弈的随机多智能体系统", "Stochastic Multi-Agent System Based on Stackelberg Games") },
   { year: 2025, title: t("面向不对称信息的随机博弈控制软件", "Stochastic Game Control Software for Asymmetric Information") },
 ];
-const nav = [["news", t("新闻","News")], ["research", t("研究","Research")], ["projects", t("项目","Projects")], ["honors", t("获奖","Awards")], ["book", t("专著","Book")], ["software", t("软著","Software")], ["pubs", t("论文","Papers")], ["experience", t("履历","Experience")]];
+const nav = [["research", t("研究","Research")], ["news", t("新闻","News")], ["projects", t("项目","Projects")], ["honors", t("获奖","Awards")], ["book", t("专著","Book")], ["software", t("软著","Software")], ["pubs", t("论文","Papers")], ["experience", t("履历","Experience")]];
 ---
 <BaseLayout lang={t("zh-CN","en")} title={t("李小倩 · 学术主页","Xiaoqian Li · Academic homepage")}>
   <div class="folio">
@@ -202,13 +216,13 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
         </li>)}</ul></details>}
       </div></section>
       <section class="folio-section" id="projects"><div class="folio-width">
-        <div class="folio-heading"><h2>{t("科研项目","Research projects")}</h2><a class="export" href={team}>{t("团队介绍","Research team")} ↗</a></div>
+        <div class="folio-heading"><h2>{t("科研项目","Research projects")}</h2></div>
         <div class="grant-list">{projects.map(project => <article>
-          <span>{t("主持", "Principal investigator")} · {project.period}</span>
+          <strong class="project-label">{project.label}</strong>
           <h3>{project.title}</h3>
           <p>{project.fund}</p>
+          <footer><b>{t("主持", "Principal investigator")}</b><span>{project.period}</span></footer>
         </article>)}</div>
-        <p class="grant-note">{t("另参与国家自然科学基金项目 2 项。", "I also participated in two other NSFC projects.")} <a href={faculty}>{t("学院介绍", "Faculty profile")} ↗</a></p>
       </div></section>
       <section class="folio-section" id="honors"><div class="folio-width">
         <div class="folio-heading"><h2>{t("获奖与荣誉","Awards and honors")}</h2></div>
@@ -218,7 +232,7 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
             <ul class="honors-list">{entries.map(h => <li>
               <time datetime={String(h.year)}>{h.year}</time>
               <div>
-                <strong>{h.url ? <a href={h.url}>{h.title}</a> : h.title}</strong>
+                <strong>{h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer">{h.title}</a> : h.title}</strong>
                 {h.detail && <p>{h.detail}</p>}
                 { "credit" in h && <p>{h.credit}</p>}
               </div>
