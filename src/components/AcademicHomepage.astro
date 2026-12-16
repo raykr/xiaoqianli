@@ -107,8 +107,7 @@ const honors = [
     entries: [
       {
         year: 2026,
-        title: t("泰山学院第一届科技创新青年奖（拟授奖公示）", "Inaugural Taishan University Youth Award for Scientific and Technological Innovation (proposed recipient)"),
-        detail: t("公示期为 2026 年 12 月 15 日至 19 日", "Public notice · December 15–19, 2026"),
+        title: t("泰山学院第一届科技创新青年奖", "Inaugural Taishan University Youth Award for Scientific and Technological Innovation"),
       },
       {
         year: 2026, url: "https://www.tsu.edu.cn/2026/0331/c8346a133966/page.htm",
@@ -212,7 +211,7 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
               <time datetime={String(h.year)}>{h.year}</time>
               <div>
                 <strong>{h.url ? <a href={h.url}>{h.title}</a> : h.title}</strong>
-                <p>{h.detail}</p>
+                {h.detail && <p>{h.detail}</p>}
                 { "credit" in h && <p>{h.credit}</p>}
               </div>
             </li>)}</ul>
