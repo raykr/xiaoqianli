@@ -25,8 +25,11 @@ const updates: Record<string, string> = {
   "regular-riccati": t("关于连续时间混合 H₂/H∞ 控制中正则 Riccati 方程的研究发表于 ICAIS–ISAS。", "Our analysis of regular Riccati equations in continuous-time mixed H₂/H∞ control appeared at ICAIS–ISAS."),
   "optimal-control": t("基于 Stackelberg 策略的分层决策与滤波研究发表于 IEEE Transactions on Automatic Control。", "Our work on hierarchical control and filtering using Stackelberg strategies appeared in IEEE Transactions on Automatic Control."),
 };
-const news = works.filter(w => updates[w.id]);
-const headline = (w: typeof works[number]) => updates[w.id];
+const youthAward = t("泰山学院第一届科技创新青年奖", "Inaugural Taishan University Youth Award for Scientific and Technological Innovation");
+const news = [
+  { date: "2026-12-15", title: youthAward, url: "#honors" },
+  ...works.filter(w => updates[w.id]).map(w => ({ date: w.data.date, title: updates[w.id], url: w.data.externalUrl })),
+].sort((a, b) => b.date.localeCompare(a.date));
 const month = (date: string) => new Intl.DateTimeFormat(t("zh-CN","en"), { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date));
 const contact = SOCIALS.find(s => s.label === "Email")!;
 const directions = [
@@ -107,7 +110,7 @@ const honors = [
     entries: [
       {
         year: 2026,
-        title: t("泰山学院第一届科技创新青年奖", "Inaugural Taishan University Youth Award for Scientific and Technological Innovation"),
+        title: youthAward,
       },
       {
         year: 2026, url: "https://www.tsu.edu.cn/2026/0331/c8346a133966/page.htm",
@@ -190,12 +193,12 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
       <section class="folio-section" id="news"><div class="folio-width">
         <div class="folio-heading"><h2>{t("新闻动态","News")}</h2></div>
         <div class="headlines">{news.slice(0,3).map(w => <article>
-          <time datetime={w.data.date}>{month(w.data.date)}</time><h3>{headline(w)}</h3>
-          {w.data.externalUrl && <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{t("论文","Paper")} →</a>}
+          <time datetime={w.date}>{month(w.date)}</time><h3>{w.title}</h3>
+          {w.url === "#honors" ? <a href={w.url}>{t("获奖与荣誉", "Awards and honors")} →</a> : w.url && <a href={w.url} target="_blank" rel="noopener noreferrer">{t("论文","Paper")} →</a>}
         </article>)}</div>
         {news.length > 3 && <details class="news-archive"><summary>{t("更早的动态","Earlier updates")}</summary><ul>{news.slice(3).map(w => <li>
-          <time datetime={w.data.date}>{month(w.data.date)}</time>
-          {w.data.externalUrl ? <a href={w.data.externalUrl} target="_blank" rel="noopener noreferrer">{headline(w)} ↗</a> : <span>{headline(w)}</span>}
+          <time datetime={w.date}>{month(w.date)}</time>
+          {w.url ? <a href={w.url} target={w.url.startsWith("#") ? undefined : "_blank"} rel="noopener noreferrer">{w.title} ↗</a> : <span>{w.title}</span>}
         </li>)}</ul></details>}
       </div></section>
       <section class="folio-section" id="projects"><div class="folio-width">
