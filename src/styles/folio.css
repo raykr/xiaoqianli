@@ -77,6 +77,12 @@ html:has(.folio) { scroll-padding-top: 5.5rem; }
 .grant-list h3 { margin: .7rem 0 1rem; font: 600 1.25rem/1.55 var(--serif); }
 .grant-list p { margin: auto 0 .35rem; }
 .grant-note, .grant-list p { color: var(--muted); font-size: .93rem; line-height: 1.7; }
+#software .grant-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#software h3 { text-wrap: balance; }
+#software footer { margin-top: auto; }
+@media (max-width: 880px) {
+  #software .grant-list { grid-template-columns: 1fr; }
+}
 .grant-list .book-card { flex-direction: row; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); }
 .book-card img { width: 9.5rem; aspect-ratio: 244 / 350; height: auto; flex: none; object-fit: cover; box-shadow: 0 5px 14px #231a1426; }
 .book-card footer { margin-top: 1rem; }
