@@ -92,14 +92,24 @@ const honors = [
     ],
   },
   {
-    category: t("竞赛指导", "Competition mentoring"),
+    category: t("教学与竞赛指导", "Teaching and mentoring"),
     entries: [
+      {
+        year: 2025,
+        title: t("第三届泰山学院“优秀教师”荣誉称号", "Outstanding Teacher, Taishan University (3rd edition)"),
+        detail: t("2025 年 9 月 · 中共泰山学院委员会", "September 2025 · CPC Taishan University Committee"),
+      },
       { year: 2019, url: faculty, title: t("全国大学生数学建模竞赛 · 山东赛区二等奖", "Second Prize, Shandong Division"), detail: t("指导教师", "China Undergraduate Mathematical Contest in Modeling · Faculty advisor") },
     ],
   },
   {
     category: t("学术荣誉", "Academic honors"),
     entries: [
+      {
+        year: 2026,
+        title: t("泰山学院第一届科技创新青年奖（拟授奖公示）", "Inaugural Taishan University Youth Award for Scientific and Technological Innovation (proposed recipient)"),
+        detail: t("公示期为 2026 年 12 月 15 日至 19 日", "Public notice · December 15–19, 2026"),
+      },
       {
         year: 2026, url: "https://www.tsu.edu.cn/2026/0331/c8346a133966/page.htm",
         title: t("2025 年度山东省自动化学会自然科学（张嗣瀛奖）一等奖", "2025 Zhang Siying Award for Natural Science · First Prize, Shandong Association of Automation"),
@@ -197,7 +207,7 @@ const nav = [["news", t("新闻","News")], ["research", t("研究","Research")],
         <div class="folio-heading"><h2>{t("获奖与荣誉","Awards and honors")}</h2></div>
         <div class="honors-grid">{honors.map(({ category, entries }) =>
           <article>
-            <h3>{category}<span>{entries.length} {t("项", entries.length === 1 ? "award" : "awards")}</span></h3>
+            <h3>{category}<span>{entries.length} {t("项", entries.length === 1 ? "entry" : "entries")}</span></h3>
             <ul class="honors-list">{entries.map(h => <li>
               <time datetime={String(h.year)}>{h.year}</time>
               <div>
